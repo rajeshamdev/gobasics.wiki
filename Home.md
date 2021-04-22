@@ -56,4 +56,4 @@ copy and paste this cert into minio certs/CAs/public.crt file.
 
 **dump schema and tables**: `cockroach dump <dbname> --insecure --user=<dbuser> > backupdb.sql`
 
-**restore**: create db if dropped- `CREATE DATABASE <dbname>;`. Grant perms to user - `GRANT ALL ON DATABASE <dbname> TO <dbuser>;`. `cockroach sql --insecure --database=<dbname> --user=<dbuser> < backupdb.sql`
+**restore**: create db if dropped- `CREATE DATABASE <dbname>;`. Grant perms to user - `GRANT ALL ON DATABASE <dbname> TO <dbuser>; show grants on database <dbname>;`. `cockroach sql --insecure --database=<dbname> --user=<dbuser> < backupdb.sql`
