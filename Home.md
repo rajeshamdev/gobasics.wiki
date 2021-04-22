@@ -49,3 +49,7 @@ Certificate chain
 
 
 copy and paste this cert into minio certs/CAs/public.crt file.
+
+
+
+# CRDB backup and restore
