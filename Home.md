@@ -50,7 +50,9 @@ Certificate chain
 
 copy and paste this cert into minio certs/CAs/public.crt file.
 
+Start certbot with auth hook:
 
+/usr/bin/certbot -d gadget.parseclabs.com --agree-tos --email rajesham.gajjela@parseclabs.com --manual --preferred-challenges dns --manual-auth-hook /usr/local/systemd/updateTXT.py --force-renewal certonly
 
 # CRDB backup and restore
 
