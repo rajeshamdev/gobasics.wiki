@@ -64,7 +64,7 @@ Start certbot with auth hook:
 
 # Writing systemd service timer to run jobs at some regular intervals
 
-**Write a Timer service as below:**
+**Write a Timer service as below in /usr/local/systemd dir :**
 
 [Unit]
 
