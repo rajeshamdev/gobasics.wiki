@@ -59,3 +59,7 @@ Start certbot with auth hook:
 **dump schema and tables**: `cockroach dump <dbname> --insecure --user=<dbuser> > backupdb.sql`
 
 **restore**: create db if dropped- `CREATE DATABASE <dbname>;`. Grant perms to user - `GRANT ALL ON DATABASE <dbname> TO <dbuser>; SHOW GRANTS ON DATABASE <dbname>;`. `cockroach sql --insecure --database=<dbname> --user=<dbuser> < backupdb.sql`
+
+
+
+# Writing systemd timer to run jobs at some regular intervals
