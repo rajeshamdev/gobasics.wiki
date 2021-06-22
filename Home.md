@@ -65,13 +65,17 @@ Start certbot with auth hook:
 # Writing systemd service timer to run jobs at some regular intervals
 
 Write a Timer service as below:
+
 [Unit]
-Description=weekly timer
+
+Description=Weekly timer that runs Saturday at 12AM.
+
 Requires=MyScheduler.service
 
 [Timer]
+
 Unit=MyScheduler.service
-# weekly Saturday : Sat *-*-* 00:00:00 i.e saturday at 12AM.
+
 OnCalendar=Sat *-*-* 00:00:00
 
 [Install]
