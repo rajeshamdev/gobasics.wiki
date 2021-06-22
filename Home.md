@@ -62,27 +62,9 @@ Start certbot with auth hook:
 
 
 
-# Writing systemd service timer to run jobs at some regular intervals
+#Example of writing systemd service timer to run jobs at some regular intervals
 
-**Write a Timer service as below in /usr/local/systemd dir :**
-
-[Unit]
-
-Description=Weekly timer that runs Saturday at 12AM.
-
-Requires=MyScheduler.service
-
-[Timer]
-
-Unit=MyScheduler.service
-
-OnCalendar=Sat *-*-* 00:00:00
-
-[Install]
-WantedBy=multi-user.target
-
-
-**Write MyScheduler.Service as below:**
+**1. Write a simple MonitorMem.Service as below thats monitors system memory using free command :**
 
 [Unit]
 
@@ -90,7 +72,7 @@ Description=My Service
 
 After=network-online.target
 
-Wants=MyScheduler.timer
+Wants=MonitorMem.timer
 
 [Service]
 
@@ -102,3 +84,22 @@ ExecStart=/usr/bin/free
 [Install]
 
 WantedBy=multi-user.target
+
+**2. Write a Timer service as below in /usr/local/systemd dir :**
+
+[Unit]
+
+Description=Weekly timer that runs Saturday at 12AM.
+
+Requires=MonitorMem.service
+
+[Timer]
+
+Unit=MonitorMem.service
+
+OnCalendar=Sat *-*-* 00:00:00
+
+[Install]
+WantedBy=multi-user.target
+
+
