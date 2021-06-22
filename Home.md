@@ -80,3 +80,25 @@ OnCalendar=Sat *-*-* 00:00:00
 
 [Install]
 WantedBy=multi-user.target
+
+
+Write MyScheduler.Service as below:
+
+[Unit]
+
+Description=My Service
+
+After=network-online.target
+
+Wants=MyScheduler.timer
+
+[Service]
+
+Type=oneshot
+
+
+ExecStart=/usr/bin/free
+
+[Install]
+
+WantedBy=multi-user.target
