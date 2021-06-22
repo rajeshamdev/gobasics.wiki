@@ -103,3 +103,13 @@ OnCalendar=Sat *-*-* 00:00:00
 WantedBy=multi-user.target
 
 
+systemctl list-timers
+
+systemctl link (or unlink) /usr/local/systemd/MonitorMem.service
+
+systemctl enable MonitorMem.timer
+
+systemctl start MonitorMem.timer (Dont need to start the service because it is started by timer)
+
+systemctl is-active MonitorMem.timer
+
