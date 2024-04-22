@@ -1,11 +1,11 @@
 # Go code from modules
 
 
-## Set up your workspace:
+1. ## Set up your workspace:
 
 Create a directory for your Go project. Inside this directory, you'll organize your code and manage dependencies.
 
-## Initialize Go modules:
+1. ## Initialize Go modules:
 `go mod init example.com/myproject` command to initialize Go modules for your project. This command creates a `go.mod` file in your project directory to track dependencies. Replace `example.com/myproject` with your project's module path.
 
 ## Add dependencies:
